@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mustakim Kureshi · PHP Laravel Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f6; --surface:#ffffff; --ink:#14213d; --muted:#53607a; --line:#d3dbe6;
+  --accent:#2f5bff; --accent-ink:#ffffff; --ok:#0f9d58; --warn:#c77d00;
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0e1626;--surface:#16213a;--ink:#e8edf7;--muted:#9aa8c4;--line:#2a3857;--accent:#7a97ff;--accent-ink:#0e1626;--ok:#4cd08a;--warn:#f0b040;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0e1626;--surface:#16213a;--ink:#e8edf7;--muted:#9aa8c4;--line:#2a3857;--accent:#7a97ff;--accent-ink:#0e1626;--ok:#4cd08a;--warn:#f0b040;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{font:800 1.15rem var(--display);text-decoration:none}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;align-items:center}
+nav a{text-decoration:none;font-size:.95rem;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;width:36px;height:36px;cursor:pointer;font-size:1rem}
+@media (max-width:680px){nav li.hide-s{display:none}nav ul{gap:14px}}
+
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+.hero{padding:72px 0 64px}
+.hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+@media (max-width:860px){.hero .grid{grid-template-columns:1fr}.hero{padding-top:44px}}
+h1{font-size:clamp(2.6rem,6.5vw,4.6rem);font-weight:800;letter-spacing:-.02em}
+.role{font:500 1.25rem var(--display);color:var(--accent);margin:14px 0 18px}
+.hero p.lead{max-width:34rem;color:var(--muted);margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:500;text-decoration:none;border:1.5px solid var(--ink);cursor:pointer;font-family:var(--body);font-size:1rem;background:none;color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-1px)}
+
+/* feed simulator */
+.sim{background:var(--surface);border:1.5px solid var(--ink);border-radius:14px;padding:20px;box-shadow:6px 6px 0 var(--accent)}
+.sim h2{font-size:1.15rem;margin-bottom:4px}
+.sim .sub{font-size:.9rem;color:var(--muted);margin:0 0 14px}
+.prod{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:14px}
+.prod b{font-weight:500}
+.prod small{display:block;color:var(--muted)}
+.chans{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+.ch{border:1px solid var(--line);border-radius:8px;padding:8px 2px;text-align:center;font-size:.78rem;color:var(--muted);transition:background .25s,color .25s,border-color .25s}
+.ch i{display:block;width:9px;height:9px;border-radius:50%;background:var(--line);margin:0 auto 6px;transition:background .25s}
+.ch.queued i{background:var(--warn)}
+.ch.queued{border-color:var(--warn)}
+.ch.done i{background:var(--ok)}
+.ch.done{border-color:var(--ok);color:var(--ink)}
+.log{font:400 .8rem/1.55 var(--mono);background:var(--bg);border-radius:8px;padding:12px;height:150px;overflow:auto;margin:0;color:var(--muted)}
+.log span.ok{color:var(--ok)}
+@media (max-width:420px){.chans{grid-template-columns:repeat(3,1fr)}}
+
+section{padding:64px 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:28px}
+.job{display:grid;grid-template-columns:200px 1fr;gap:28px}
+@media (max-width:760px){.job{grid-template-columns:1fr;gap:8px}}
+.job .when{color:var(--muted);font-size:.95rem}
+.job h3{font-size:1.4rem;margin-bottom:2px}
+.job .co{color:var(--muted);margin:0 0 14px}
+.job ul{margin:0;padding-left:20px;max-width:46rem}
+.job li{margin-bottom:8px}
+
+.feat{background:var(--surface);border:1.5px solid var(--ink);border-radius:14px;padding:26px;margin-bottom:24px}
+.feat h3{font-size:1.5rem;margin-bottom:8px}
+.feat p{margin:0 0 14px;max-width:44rem;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{font:400 .82rem var(--mono);border:1px solid var(--line);border-radius:6px;padding:3px 9px;background:var(--bg)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{font:500 .9rem var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 14px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card[hidden]{display:none}
+.card h3{font-size:1.15rem;margin-bottom:8px}
+.card p{margin:0 0 14px;color:var(--muted);font-size:.98rem}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.skills h3{font-size:1.1rem;margin-bottom:12px}
+.edu{max-width:40rem}
+.edu h3{font-size:1.3rem;margin-bottom:4px}
+.edu p{margin:0;color:var(--muted)}
+.contact p{max-width:34rem;color:var(--muted);margin:0 0 22px}
+footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">Mustakim Kureshi</a>
+    <nav aria-label="Main"><ul>
+      <li class="hide-s"><a href="#work">Experience</a></li>
+      <li class="hide-s"><a href="#projects">Projects</a></li>
+      <li class="hide-s"><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><button class="theme" id="theme" aria-label="Switch light or dark theme">◐</button></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero"><div class="wrap grid">
+  <div>
+    <h1>Mustakim Kureshi</h1>
+    <p class="role">PHP &amp; Laravel developer</p>
+    <p class="lead">I build Shopify plugins and the API plumbing behind them: product feeds, webhooks, and sync to Google, Microsoft, Facebook, Pinterest and XML channels. Nearly three years of production work in Laravel.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">See my projects</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+
+  <div class="sim" aria-labelledby="simh">
+    <h2 id="simh">Product feed sync, live</h2>
+    <p class="sub">A simplified view of what my Google Shopping Feed plugin does. Press the button to send one product update.</p>
+    <div class="prod">
+      <div><b>Canvas Tote Bag</b><small>Shopify product · price updated</small></div>
+      <button class="btn primary" id="run" type="button">Trigger webhook</button>
+    </div>
+    <div class="chans" id="chans">
+      <div class="ch" data-c="Google"><i></i>Google</div>
+      <div class="ch" data-c="Microsoft"><i></i>Microsoft</div>
+      <div class="ch" data-c="Facebook"><i></i>Facebook</div>
+      <div class="ch" data-c="Pinterest"><i></i>Pinterest</div>
+      <div class="ch" data-c="XML"><i></i>XML</div>
+    </div>
+    <pre class="log" id="log" role="log" aria-live="polite">Waiting for a webhook…</pre>
+  </div>
+</div></div>
+
+<section id="work"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="job">
+    <div class="when">Jun 2023 – Apr 2026</div>
+    <div>
+      <h3>PHP Laravel Web Developer</h3>
+      <p class="co">Simprosys Infomedia, Ahmedabad</p>
+      <ul>
+        <li>Built and maintained Shopify plugins for large e-commerce integrations.</li>
+        <li>Extended the Google Shopping Feed plugin, which syncs Shopify products with Google, Microsoft, Facebook, Pinterest and XML channels.</li>
+        <li>Implemented product fetching, product submission, webhook management, and install and uninstall workflows for stores.</li>
+        <li>Led Google Merchant Center account creation and the migration from Content API to Merchant API.</li>
+        <li>Developed features for Google Automated Discounts and marketplace feed optimization.</li>
+        <li>Worked in GitLab and SourceTree CI/CD workflows and used AI tools to speed up development.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <article class="feat">
+    <h3>Google Shopping Feed (Shopify plugin)</h3>
+    <p>Syncs a store’s products to Google, Microsoft, Facebook, Pinterest and XML channels. I worked on product synchronization, webhook handling, store lifecycle management, Google Merchant account creation, and the Merchant API migration.</p>
+    <ul class="tags"><li>PHP</li><li>MySQL</li><li>GraphQL</li><li>REST API</li><li>Google Merchant API</li><li>Facebook Graph API</li><li>Ajax</li></ul>
+  </article>
+
+  <div class="filters" role="group" aria-label="Filter other projects">
+    <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" type="button" data-f="Laravel" aria-pressed="false">Laravel</button>
+    <button class="chip" type="button" data-f="PHP" aria-pressed="false">Core PHP</button>
+  </div>
+  <div class="cards" id="cards">
+    <article class="card" data-s="Laravel"><h3>Recurring Payment System</h3><p>Payment management with separate roles for admins, agents and users. Sends WhatsApp reminders and updates, with transaction and user management.</p><ul class="tags"><li>Laravel</li><li>MySQL</li></ul></article>
+    <article class="card" data-s="Laravel"><h3>Inventory Management System</h3><p>Inventory tracking, stock estimation, sales and purchase tracking, with authentication and user management.</p><ul class="tags"><li>Laravel</li><li>MySQL</li></ul></article>
+    <article class="card" data-s="Laravel"><h3>Staff Management System</h3><p>Task assignment and reporting, plus internal messaging and workflow management.</p><ul class="tags"><li>Laravel</li><li>MySQL</li></ul></article>
+    <article class="card" data-s="Laravel"><h3>College Registration System</h3><p>Student registration portal with admin verification, printable registration forms and submission management.</p><ul class="tags"><li>Laravel</li><li>MySQL</li></ul></article>
+    <article class="card" data-s="PHP"><h3>Food Ordering System</h3><p>Online ordering with role-based access. Admins manage orders and shop status; users browse menus and place orders.</p><ul class="tags"><li>PHP</li><li>MySQL</li><li>Bootstrap</li></ul></article>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div><h3>Backend</h3><ul class="tags"><li>PHP</li><li>Laravel</li><li>MySQL</li></ul></div>
+    <div><h3>Programming fundamentals</h3><ul class="tags"><li>Python fundamentals</li><li>OOP concepts</li></ul></div>
+    <div><h3>APIs and integrations</h3><ul class="tags"><li>REST API</li><li>GraphQL</li><li>Google Merchant API</li><li>Facebook Graph API</li></ul></div>
+    <div><h3>Frontend</h3><ul class="tags"><li>JavaScript</li><li>jQuery</li><li>Ajax</li><li>HTML</li><li>CSS</li></ul></div>
+    <div><h3>Tools and AI workflow</h3><ul class="tags"><li>Git</li><li>GitLab</li><li>SourceTree</li><li>VSCode</li><li>Antigravity</li><li>Claude Code</li><li>ChatGPT</li><li>Gemini</li><li>Codex</li></ul></div>
+  </div>
+</div></section>
+
+<section id="education"><div class="wrap">
+  <h2>Education</h2>
+  <div class="edu">
+    <h3>BCA, 2018 – 2021</h3>
+    <p>Kamani Science &amp; Prataprai Arts College, Amreli. CGPA 7.9</p>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2>Let’s talk</h2>
+  <p>Looking for a Laravel developer who is comfortable with Shopify apps, feeds and API integrations? Send me an email or message me on LinkedIn.</p>
+  <div class="btns">
+    <a class="btn primary" href="mailto:mustakimkrs@gmail.com">mustakimkrs@gmail.com</a>
+    <a class="btn" href="tel:+918200157662">+91 82001 57662</a>
+    <a class="btn" href="https://linkedin.com/in/mustakim-kureshi/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Mustakim Kureshi, Gujarat, India</div></footer>
+
+<script>
+(function(){
+  // theme toggle
+  var root=document.documentElement;
+  document.getElementById('theme').addEventListener('click',function(){
+    var dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme=dark?'light':'dark';
+  });
+
+  // project filter
+  var chips=document.querySelectorAll('.chip'),cards=document.querySelectorAll('#cards .card');
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    chips.forEach(function(x){x.setAttribute('aria-pressed',x===c)});
+    cards.forEach(function(k){k.hidden=!(c.dataset.f==='all'||k.dataset.s===c.dataset.f)});
+  })});
+
+  // feed simulator
+  var btn=document.getElementById('run'),log=document.getElementById('log'),
+      chans=[].slice.call(document.querySelectorAll('.ch')),busy=false;
+  function line(t,ok){
+    var s=document.createElement('div');
+    s.innerHTML=ok?'<span class="ok">✓</span> '+t:t;
+    log.appendChild(s);log.scrollTop=log.scrollHeight;
+  }
+  function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+  btn.addEventListener('click',async function(){
+    if(busy)return;busy=true;btn.disabled=true;
+    log.textContent='';
+    chans.forEach(function(c){c.className='ch'});
+    line('webhook products/update received');await wait(500);
+    line('verifying HMAC signature');await wait(450);
+    line('fetching product via GraphQL');await wait(550);
+    line('mapping fields to channel feed format');await wait(550);
+    chans.forEach(function(c){c.classList.add('queued')});
+    line('queued for 5 channels');await wait(500);
+    for(var i=0;i<chans.length;i++){
+      var c=chans[i];
+      c.classList.remove('queued');c.classList.add('done');
+      line(c.dataset.c+' accepted the update',true);
+      await wait(380);
+    }
+    line('sync complete');
+    btn.textContent='Send another update';btn.disabled=false;busy=false;
+  });
+})();
+</script>
+</body>
+</html>
